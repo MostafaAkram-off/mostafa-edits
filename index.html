@@ -3,174 +3,471 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>مصطفى مونتير</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800;900&family=Unbounded:wght@700;900&display=swap" rel="stylesheet">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("js")</script>
+<title>مصطفى مونتير فيديو</title>
+<meta name="description" content="شغل مصطفى مونتير فيديو. ريلز وإعلانات وموشن جرافيك وقبل وبعد لمونتاج عربيات.">
 <style>
-/* VOICE: an editor's showreel, very few words, the footage does the talking.
-   IDEA: the edit-suite comparison monitor, raw clip next to the finished one.
-   PICTURE: a big draggable before/after split in the hero, then full side-by-side videos.
-   COLOUR and TYPE: graphite ground, white type, one red accent; Alexandria and Unbounded.
-   LAYOUT: hero with contact, one band per video, contact again at the end. */
-:root{color-scheme:dark;--bg:#111214;--bg2:#18191c;--line:#2a2c31;--ink:#f4f4f2;--mut:#a3a6ad;--red:#ff2440}
-:root[data-theme=light]{--bg:#f3f2ef;--bg2:#fff;--line:#dcdad4;--ink:#141416;--mut:#5d6068;color-scheme:light}
+@font-face{font-family:Lz;src:url(fonts/lalezar-arabic.woff2) format("woff2");font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Sh;src:url(fonts/shoulders-latin.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Be;src:url(fonts/beiruti-arabic.woff2) format("woff2");font-weight:200 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Be;src:url(fonts/beiruti-latin.woff2) format("woff2");font-weight:200 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+:root{color-scheme:dark;--bg:#161617;--panel:#202022;--line:#38383b;--ink:#f5f4f2;--mut:#aeadab;--red:#ff3141;--deep:#c9152a;
+--ads:#e9a23b;--mo:#9d8df1;--dr:#ec86a8;--car:#5aa9e6;--st:#4fbf9f}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 'Alexandria',system-ui,sans-serif;overflow-x:clip}
-.en{font-family:'Unbounded','Alexandria',sans-serif;direction:ltr;unicode-bidi:isolate}
-.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
-.band{padding:clamp(36px,5vw,80px) 0;border-top:1px solid var(--line)}
-h1{font-size:clamp(34px,5.4vw,54px);line-height:1.1;margin:0 0 16px;font-weight:900;text-wrap:balance}
-h2{font-size:clamp(28px,3.6vw,42px);line-height:1.1;margin:0;font-weight:900}
-h3{font-size:17px;margin:0 0 10px;font-weight:800}
-p{margin:0 0 14px;max-width:60ch}
-.mut{color:var(--mut)}
-.small{font-size:13px;color:var(--mut)}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:clamp(24px,5vw,72px);align-items:center;padding:clamp(28px,5vw,72px) 0}
-.name{font-size:16px;font-weight:800;color:var(--red);margin-bottom:8px}
-.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.btn{color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--bg2);padding:10px 18px;border-radius:999px;font-weight:700;font-size:15px;min-height:46px;display:inline-flex;align-items:center;gap:8px}
-.btn.main{background:var(--red);border-color:var(--red);color:#fff}
-.btn:hover,.btn:focus-visible{border-color:var(--red);outline:none}
-.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.jump a{color:var(--mut);font-size:14px;text-decoration:none;border-bottom:1px solid var(--line);padding:6px 2px}
-.jump a:hover{color:var(--ink)}
-.cmp{position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 30px 60px rgba(0,0,0,.45);user-select:none;touch-action:pan-y}
-.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.cmp .aft{clip-path:inset(0 0 0 var(--p,50%))}
-.cmp .bar{position:absolute;top:0;bottom:0;left:var(--p,50%);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 12px rgba(0,0,0,.6);pointer-events:none}
-.cmp .knob{position:absolute;top:50%;left:var(--p,50%);width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-weight:900;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.5)}
-.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
-.cmp input:focus-visible~.knob{outline:3px solid var(--red);outline-offset:3px}
-.tag{position:absolute;top:12px;padding:5px 12px;border-radius:999px;font:700 11px/1.4 'Unbounded',sans-serif;background:rgba(0,0,0,.6);color:#fff;pointer-events:none}
-.tag.b{left:12px}.tag.a{right:12px;background:var(--red)}
-.ph{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px;margin-bottom:24px}
-.chip{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--mut);white-space:nowrap;display:inline-block;margin-inline-start:6px}
-.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
-.reel{position:relative;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:9/8}
-.reel video{width:100%;height:100%;display:block;object-fit:cover}
-.reel .tag.b{left:12px}.reel .tag.a{left:calc(50% + 12px);right:auto}
-.cap{font-size:13px;color:var(--mut);margin-top:8px}
-.side{display:flex;flex-direction:column;gap:22px}
-.side .cmp{max-width:280px;border-radius:14px}
-.thumbs{display:flex;gap:8px;margin-top:10px}
-.thumbs button{flex:1;aspect-ratio:9/16;border-radius:10px;overflow:hidden;border:2px solid transparent;padding:0;background:#000;cursor:pointer;max-width:70px}
-.thumbs button[aria-pressed=true]{border-color:var(--red)}
-.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
-ul.done{margin:0;padding:0 18px 0 0}
-ul.done li{margin-bottom:4px}
-.credit{font-size:14px;color:var(--mut);border-top:1px solid var(--line);padding-top:12px}
-.contact{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
-.contact .val{font-size:15px;color:var(--mut);margin-top:6px}
-footer{padding:28px 0 60px;border-top:1px solid var(--line)}
-@media(max-width:860px){.hero,.grid,.contact{grid-template-columns:minmax(0,1fr)}.hero .cmp{max-width:360px;margin:0 auto;width:100%}.side .cmp{max-width:none}}
-@media(prefers-reduced-motion:no-preference){.cmp.hint .aft,.cmp.hint .bar,.cmp.hint .knob{transition:clip-path .9s ease,left .9s ease}}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{word-spacing:.09em;margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Be,system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+h1,h2,h3,p{margin:0}h2{font-size:clamp(38px,5.6vw,66px);line-height:1.15;font-weight:800}
+h1,h2,h3,.disp{font-family:Sh,Lz,Be,sans-serif;font-weight:400!important;font-variation-settings:"wght" 900;font-synthesis:none;letter-spacing:0}
+.mut{color:var(--mut)}a{color:inherit}button{word-spacing:inherit;font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:6px;font-weight:700;text-decoration:none;border:1px solid var(--line);background:var(--panel)}
+.b.m{background:var(--red);border-color:var(--red);color:#1a0004}.b:hover{border-color:#fff}
+bdi{direction:ltr;unicode-bidi:isolate}
+.js .rv{clip-path:inset(-10% 0 110% 0);transform:translateY(60%)}.js .rv.in{clip-path:inset(-10% -5% -10% -5%);transform:none;transition:clip-path .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+::view-transition-group(shot){animation-duration:.42s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<main class="wrap">
-  <section class="hero">
-    <div>
-      <div class="name">مصطفى</div>
-      <h1>مونتير فيديو</h1>
-      <p class="mut">بعمل مونتاج ريلز وتيك توك ويوتيوب. موشن جرافيك وكابشن ماشي مع الكلام وساوند ديزاين وتلوين. هنا شوية شغل عملته على فيديوهات حقيقية وقدامك الفيديو قبل وبعد عشان تشوف الفرق بنفسك.</p>
-      <div class="btns">
-        <a class="btn main" href="https://wa.me/201023803588" target="_blank" rel="noopener">واتساب</a>
-        <a class="btn" href="mailto:mostafaakram2004@gmail.com">إيميل</a>
-      </div>
-      <nav class="jump" aria-label="الفيديوهات">
-        <a href="#lynk">Lynk &amp; Co 900</a><a href="#sq9">Audi SQ9</a><a href="#ls9">IM LS9</a><a href="#chrysler">Chrysler 300</a>
-      </nav>
-    </div>
-    <div class="cmp hint" id="hero" style="--p:50%">
-      <img src="media/lynk_b0.jpg" alt="الفيديو الأصلي">
-      <img class="aft" src="media/lynk_a0.jpg" alt="بعد المونتاج">
-      <span class="tag b">BEFORE</span><span class="tag a">AFTER</span>
-      <div class="bar"></div>
-      <input type="range" min="0" max="100" value="50" aria-label="اسحب عشان تقارن قبل وبعد">
-      <div class="knob">⇆</div>
-    </div>
-  </section>
 
-  <div id="projects"></div>
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .w{display:flex;align-items:center;gap:4px 22px;min-height:62px}
+nav b{font-size:28px;line-height:1.2;margin-inline-end:auto}nav a{text-decoration:none;padding:10px 0;font-size:17px}#lang{background:none;border:1px solid var(--line);border-radius:6px;min-width:46px;min-height:42px;font-weight:700}#lang:hover{border-color:#fff}
+.pg{position:absolute;inset:auto 0 -4px;height:4px;display:flex;z-index:1}.pg i{background:var(--c);opacity:.4;margin-inline-end:2px}.pg i.on{opacity:1}.pg u{position:absolute;top:-5px;width:3px;height:14px;background:#fff;inset-inline-start:0}
+[dir=ltr] body{font-size:17px}
+nav a:hover{color:var(--red)}nav .b{min-height:42px;padding:0 16px}nav .b:hover{color:#1a0004}
+@media(max-width:700px){nav .x{display:none}}
+</style>
+<nav><div class="pg" id="pg" aria-hidden="true"></div><div class="w"><b class="disp">مصطفى</b><a class="x" href="#work">الشغل</a><a class="x" href="#cars">قبل وبعد</a><a class="x" href="#cv">السي في</a><a class="x" href="#contact">تواصل</a><a class="b m" href="https://wa.me/201023803588" target="_blank" rel="noopener">واتساب</a><button type="button" id="lang" lang="en" aria-label="English">EN</button></div></nav>
 
-  <section class="band contact" id="contact">
-    <div>
-      <h2>عندك فيديو محتاج مونتاج؟</h2>
-      <p class="val">واتساب <span class="en">+20 102 380 3588</span><br>إيميل <span class="en">mostafaakram2004@gmail.com</span></p>
-    </div>
-    <div class="btns">
-      <a class="btn main" href="https://wa.me/201023803588" target="_blank" rel="noopener">كلمني واتساب</a>
-      <a class="btn" href="mailto:mostafaakram2004@gmail.com">ابعت إيميل</a>
-    </div>
-  </section>
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 clamp(20px,5vw,80px);align-items:center;padding-block:clamp(18px,2.6vw,34px)}
+.hero h1{font-size:clamp(64px,11.6vw,164px);line-height:1.08;font-weight:900}
+.hero h1{position:relative;isolation:isolate;z-index:1;white-space:nowrap}[dir=ltr] .hero h1{font-size:clamp(56px,8.9vw,128px)}
+.js .hero h1 span{display:block;animation:cut 1.15s .15s cubic-bezier(.65,0,.2,1) both}
+.js .hero h1::before{content:attr(data-t);position:absolute;inset:0;color:#343437;z-index:-1}
+.js .hero h1::after{content:"";position:absolute;top:6%;bottom:2%;width:4px;background:var(--red);right:0;animation:blade 1.15s .15s cubic-bezier(.65,0,.2,1) both,gone .25s 1.3s both}
+[dir=ltr].js .hero h1 span{animation-name:cutl}[dir=ltr].js .hero h1::after{animation-name:bladel,gone}
+@keyframes cutl{from{clip-path:inset(-10% 100% -10% 0)}to{clip-path:inset(-10% 0 -10% 0)}}@keyframes bladel{from{right:100%}to{right:0}}
+@keyframes cut{from{clip-path:inset(-10% 0 -10% 100%)}to{clip-path:inset(-10% 0 -10% 0)}}
+@keyframes blade{from{right:0}to{right:100%}}@keyframes gone{to{opacity:0}}
+.js .hero .lead,.js .hero .btns{animation:up .7s .75s cubic-bezier(.2,.8,.2,1) both}.js .hero .btns{animation-delay:.9s}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+.mw{position:relative;perspective:1100px}.mw canvas{position:absolute;inset:-14%;width:128%;height:128%;filter:blur(46px) saturate(1.5);opacity:.5;z-index:-1;pointer-events:none}
+.hero{position:relative;z-index:0}header{overflow:clip}
+.hero .lead{font-size:clamp(16px,1.6vw,19px);max-width:34em;margin:14px 0 24px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.now{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-height:66px}
+.now i{width:14px;height:14px;border-radius:3px;background:var(--c);flex:none}
+.now button{background:none;border:0;border-bottom:2px solid var(--red);padding:6px 0;font-weight:700;min-height:44px}
+.mon{position:relative;height:min(64vh,600px);min-height:400px;aspect-ratio:9/16;background:#000;border-radius:8px;overflow:hidden}
+.mon video{width:100%;height:100%;object-fit:cover;display:block}
+.mon .ctl{position:absolute;inset:auto 10px 10px;display:flex;justify-content:space-between}
+.ctl button{min-width:44px;min-height:44px;padding:0 14px;border-radius:6px;border:0;background:rgba(0,0,0,.72);font-size:14px;font-weight:700}
+.ctl button:hover{background:#000}
+.tl{background:var(--panel);border-block:1px solid var(--line);padding:0 0 14px}
+.tr{position:relative;direction:ltr;user-select:none}
+.ruler{height:30px;position:relative;font-size:13px;color:var(--mut)}
+.ruler span{position:absolute;top:3px;padding-left:6px;border-left:1px solid var(--line);height:26px;white-space:nowrap}
+.v{position:relative;height:62px}
+.v div{position:absolute;top:0;bottom:0;border-radius:3px;background:var(--c);border:1px solid var(--panel);overflow:hidden}
+.v u{position:absolute;inset:18px 0 0;background:url(media/cuts.jpg) 0 0/auto 100%}.v u{display:block}
+.v span{position:absolute;top:0;z-index:1;font-size:15px;line-height:19px;font-weight:700;color:#141414;white-space:nowrap;overflow:hidden;padding:0 5px;text-align:left;pointer-events:none}
+.wave{display:block;width:100%;height:44px;margin-top:4px;background:#1d3b33;border-radius:3px}
+.ph{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--red);left:0;pointer-events:none;z-index:2}
+.ph::before{content:"";position:absolute;top:0;left:-7px;border:8px solid transparent;border-top:12px solid var(--red);border-bottom:0}
+.tr input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:3}
+.tr input:focus-visible~.ph{outline:3px solid #fff;outline-offset:2px}
+.key{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:12px;font-size:14px;color:var(--mut)}
+.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--c);margin-inline-end:7px;vertical-align:-1px}
+@media(max-width:640px){.hero{grid-template-columns:minmax(0,1fr);justify-items:center;padding-top:14px}.hero>div:first-child{display:contents}
+.hero h1{order:0;font-size:min(20vw,84px);width:100%}.mw{order:1;margin:12px 0 4px}.mon{height:auto;min-height:0;width:min(66vw,270px)}.now{order:2;width:100%;border:0;margin:0;padding:6px 0;justify-content:center;min-height:56px}
+.hero .lead{order:3;margin:6px 0 16px}.btns{order:4;width:100%}.btns .b{flex:1}.v span{display:none}.v u{inset:8px 0 0}}
+</style>
+<header>
+<div class="w hero">
+  <div>
+    <h1 data-t="مونتير فيديو"><span>مونتير فيديو</span></h1>
+    <p class="lead">بعمل ريلز وإعلانات وفيديوهات يوتيوب. مونتاج وموشن جرافيك وتلوين وساوند ديزاين. الشوريل ده متقطع كله من فيديوهات أنا عاملها.</p>
+    <div class="btns"><a class="b m" href="#work">شوف الشغل</a><a class="b" href="#cars">قبل وبعد</a></div>
+    <div class="now" id="now"><i></i><span class="mut">دلوقتي على الشاشة</span><button type="button" id="nowb">مكسرات Routiva</button></div>
+  </div>
+  <div class="mw"><canvas id="amb" width="18" height="32" aria-hidden="true"></canvas><div class="mon" id="mon">
+    <video id="reel" src="media/showreel.mp4" poster="media/nuts.jpg" muted playsinline loop preload="auto" aria-label="الشوريل"></video>
+    <div class="ctl"><button type="button" id="snd" aria-pressed="false">شغل الصوت</button><button type="button" id="pp">وقف</button></div>
+  </div></div>
+</div>
+<div class="tl"><div class="w">
+  <div class="tr" id="tr">
+    <div class="ruler" id="ruler"></div><div class="v" id="v1"></div>
+    <svg class="wave" id="wave" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <input type="range" id="seek" min="0" max="32.5" step="0.01" value="0" aria-label="حرك الشوريل">
+    <div class="ph" id="ph"></div>
+  </div>
+  <div class="key" id="key"></div>
+</div></div>
+</header>
 
-  <footer>
-    <p class="small">الفيديوهات دي re-edit عملته على فيديوهات منشورة قبل كده. الفيديوهات الأصلية ملك أصحاب المحتوى وموجودة على حساباتهم الشخصية.</p>
-  </footer>
-</main>
+<style>
+section{padding-block:clamp(44px,6vw,88px)}
+.hd{display:flex;flex-wrap:wrap;gap:6px 32px;align-items:end;justify-content:space-between;margin-bottom:clamp(20px,3vw,36px)}.hd p{max-width:32em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.chips button{min-height:46px;padding:0 18px;border-radius:6px;border:1px solid var(--line);background:none;font-weight:700;font-size:17px;display:flex;align-items:center;gap:9px}
+.chips button::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--c)}.chips small{color:var(--mut);font-size:15px;font-weight:500}
+.chips button:hover{border-color:#fff}.chips [aria-pressed=true]{background:var(--ink);color:#161617;border-color:var(--ink)}.chips [aria-pressed=true] small{color:#55555a}
+.cats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 14px}
+.cat{grid-column:1/-1;padding-top:44px}.cat.h{grid-column:span 2}.cat.k{grid-column:span 3}.cat.k .g{grid-template-columns:repeat(3,minmax(0,1fr))}.solo .cat{display:none}.solo .cat.on{display:block;grid-column:1/-1}
+.ch{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px;border-top:3px solid var(--c);padding-top:12px;margin-bottom:16px}
+.ch h3{font-size:clamp(28px,3.2vw,40px);line-height:1.2}.cat.h .ch p{flex-basis:100%}
+.g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 14px}.cat.h .g{grid-template-columns:repeat(2,minmax(0,1fr))}.solo .cat.h.on .t{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:0 18px}.solo .cat.h.on .t .p{grid-row:1/4}.solo .cat.h.on .t strong{font-size:26px;margin-top:4px}.solo .cat.h.on .t p{font-size:18px}
+.g.five{grid-template-columns:repeat(5,minmax(0,1fr))}.g.six{grid-template-columns:repeat(6,minmax(0,1fr))}.t p{display:none}.solo .t p{display:block;font-size:16px;line-height:1.55;margin-top:6px;color:var(--mut)}
+@media(max-width:760px){.cat.h,.cat.k{grid-column:1/-1}.cat.k .g,.g.six{grid-template-columns:repeat(2,minmax(0,1fr))!important}.solo .cat.h.on .t{display:block}.solo .cat.h.on .t strong{font-size:19px;margin-top:10px}.solo .cat.h.on .t p{font-size:16px}[dir=ltr] .hero h1{font-size:15.5vw}.g{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 10px}.g.five{grid-template-columns:repeat(2,minmax(0,1fr))}.five .t:last-child{grid-column:span 2}.five .t:last-child .p{aspect-ratio:9/9}.chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding-inline:16px;scrollbar-width:none}.chips button{flex:none}}
+.t{display:block;text-align:start;background:none;border:0;padding:0;text-decoration:none}
+.t .p{position:relative;display:block;aspect-ratio:9/16;border-radius:8px;overflow:hidden;background:#000}
+.t img,.t video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.t video{opacity:0;transition:opacity .25s}.t video.on{opacity:1}
+.t .p::after{content:"";position:absolute;inset:0;border-radius:8px;border:3px solid transparent}.t:hover .p::after{border-color:var(--c)}
+.t time{position:absolute;z-index:1;inset-inline-end:8px;bottom:8px;background:rgba(0,0,0,.72);border-radius:4px;padding:0 8px;font-size:13px;direction:ltr}
+.t .p{transform-style:preserve-3d;transition:transform .25s ease-out}
+.js .t .p{clip-path:inset(100% 0 0 0 round 8px)}.js .t.in .p{clip-path:inset(0 0 0 0 round 8px);transition:clip-path .9s calc(var(--i)*90ms) cubic-bezier(.7,0,.15,1),transform .25s ease-out}
+.js .t img{transform:scale(1.25)}.js .t.in img{transform:none;transition:transform 1.3s calc(var(--i)*90ms) cubic-bezier(.2,.8,.2,1)}
+.js .t strong,.js .t small{opacity:0}.js .t.in strong,.js .t.in small{opacity:1;transition:opacity .5s calc(var(--i)*90ms + .5s)}
+.t strong{display:block;margin-top:10px;line-height:1.35;font-size:19px}.t small{display:block;font-size:16px;color:var(--mut);line-height:1.5}
+</style>
+<section id="work"><div class="w">
+  <div class="hd"><h2 class="rv">الشغل</h2><p class="mut">دوس على أي فيديو يفتح كامل بالصوت وتحته اللي اتعمل فيه.</p></div>
+  <div class="chips" id="chips" role="group" aria-label="تصنيف الفيديوهات"></div>
+  <div class="cats" id="g"></div>
+</div></section>
+
+<style>
+#lay{padding:0;background:#0d0d0e;border-top:1px solid var(--line)}
+#lay .pin{min-height:100vh;display:grid;align-items:center;overflow:clip}
+.js #lay{height:560vh}.js #lay .pin{position:sticky;top:0;height:100vh;height:100svh}
+.lg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,60px);align-items:center;padding-block:76px 20px;width:100%}
+.lp{list-style:none;margin:26px 0 0;padding:0;border-top:1px solid var(--line)}
+.lp li{border-bottom:1px solid var(--line);padding:10px 14px 10px 0;padding-inline-start:18px;position:relative;color:var(--mut)}
+.lp li::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:4px;background:var(--c);transform:scaleY(.22);transition:transform .35s}
+.lp b{font-weight:700;font-size:20px;display:block}.lp p{font-size:17px;line-height:1.55;display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s}.lp p span{overflow:hidden}
+.lp .on{color:var(--ink);background:var(--panel)}.lp .on::before{transform:none}.lp .on p{grid-template-rows:1fr}
+.sw{perspective:1500px;display:grid;place-items:center;height:min(82vh,860px)}
+.sc{position:relative;height:min(74vh,780px);aspect-ratio:9/16;transform-style:preserve-3d;will-change:transform}
+.sc>*{position:absolute;inset:0;width:100%;height:100%;border-radius:8px;backface-visibility:hidden;will-change:transform,opacity}
+.sc .pl{outline:1px solid rgba(255,255,255,calc(var(--e)*.55));background:rgba(255,255,255,calc(var(--e)*.035))}
+.sc .tag{position:absolute;inset:auto;top:0;right:0;width:auto;height:auto;border-radius:0 8px 0 6px;background:var(--c);color:#141414;font-size:13px;font-weight:700;padding:1px 10px;opacity:var(--e)}
+.cap{display:block;text-align:center;direction:rtl;font-weight:800;font-size:calc(var(--h)*.0455);line-height:1.27}.cap span{position:absolute;inset:67.6% 0 auto;text-shadow:0 2px 6px rgba(0,0,0,.5)}.cap b{color:#ff2436;font-weight:800}
+@media(max-width:760px){.lg{grid-template-columns:minmax(0,1fr);gap:0;padding-block:70px 12px;align-content:space-between;height:100%}
+.sw{order:0;height:64svh}.sc{height:57svh}.lg>div:first-child{order:1}#lay h2{font-size:26px}.lp{margin-top:12px;display:grid}.js .lp li{grid-area:1/1;opacity:0;visibility:hidden}.js .lp .on{opacity:1;visibility:visible}}
+</style>
+<section id="lay"><div class="pin"><div class="w lg">
+  <div><h2 style="font-size:clamp(34px,4.6vw,62px)">لقطة واحدة من جوه</h2>
+  <ol class="lp" id="lp">
+    <li style="--c:#8b8b90" class="on"><b>اللقطة الأصلية</b><p><span>أول ثانية من فيديو أودي RS5 زي ما نزل على حساب صاحبته.</span></p></li>
+    <li style="--c:var(--dr)"><b>فصل المتكلمة عن المكان</b><p><span>هي على طبقة والعربية على طبقة، والمكان اللي كان وراها بيتملي.</span></p></li>
+    <li style="--c:var(--car)"><b>الاسم بين الاتنين</b><p><span>RS5 مجسمة قدام العربية وورا شعرها، فتبان واقفة في المكان.</span></p></li>
+    <li style="--c:var(--ads)"><b>الكابشن</b><p><span>كلمة بكلمة مع صوتها، والكلمة المهمة بالأحمر.</span></p></li>
+    <li style="--c:var(--mo)"><b>التلوين</b><p><span>تباين أعلى وألوان أدفى، والبشرة طبيعية.</span></p></li>
+    <li style="--c:var(--red)"><b>الفيديو النهائي</b><p><span>كل الطبقات رجعت فوق بعض، وشغال قدامك.</span></p></li>
+  </ol></div>
+  <div class="sw"><div class="sc" id="sc" aria-hidden="true">
+    <img id="l0" src="media/lay/raw.webp" alt=""><div id="l1" class="pl" style="--c:#8b8b90"><img src="media/lay/plate.webp" alt="" style="width:100%;height:100%;display:block;border-radius:8px"><span class="tag">المكان</span></div>
+    <div id="l2" class="pl" style="--c:var(--car)"><img src="media/lay/title.webp" alt="" style="width:100%;height:100%;display:block"><span class="tag">الاسم</span></div>
+    <div id="l3" class="pl" style="--c:var(--dr)"><img src="media/lay/person.webp" alt="" style="width:100%;height:100%;display:block"><span class="tag">المتكلمة</span></div>
+    <div id="l4" class="pl cap" style="--c:var(--ads)"><span>بقوة <b>أكبر</b> من<br>الجيل اللي فات</span><span class="tag" style="inset:0 0 auto auto;text-shadow:none;line-height:1.75">الكابشن</span></div>
+    <video id="l5" src="media/lay/final.mp4" muted playsinline loop preload="auto"></video>
+  </div></div>
+</div></div></section>
+
+<style>
+#cars{background:var(--panel);border-block:1px solid var(--line)}
+.ba{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,5vw,72px);align-items:center}
+.cmp{width:min(380px,42vw)}
+.cm{position:relative;aspect-ratio:9/16;border-radius:8px;overflow:hidden;background:#000;touch-action:pan-y;--p:50%}
+.cm video{position:absolute;top:0;left:0;width:200%;max-width:none;height:100%;object-fit:fill}
+.cm canvas{position:absolute;inset:0;width:100%;height:100%;clip-path:inset(0 0 0 var(--p))}
+.cm hr{position:absolute;top:0;bottom:0;left:var(--p);width:3px;margin:0 0 0 -1.5px;border:0;background:#fff;pointer-events:none}
+.cm hr::after{content:"";position:absolute;top:50%;left:-22px;width:47px;height:47px;margin-top:-23px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23161617' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E") center/24px no-repeat}
+.cm input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;direction:ltr}
+.cm input:focus-visible~hr::after{outline:3px solid var(--red)}
+.cm em{position:absolute;top:10px;font-style:normal;font-size:14px;font-weight:700;border-radius:4px;padding:2px 10px;background:rgba(0,0,0,.72);pointer-events:none}
+.cm .l{left:10px}.cm .r{right:10px;background:var(--red);color:#1a0004}
+.bar{display:flex;gap:8px;align-items:center;margin-top:10px;direction:ltr}.bar button{min-height:44px;padding:0 14px;border-radius:6px;border:1px solid var(--line);background:var(--bg);font-size:14px;font-weight:700;white-space:nowrap}
+.bar input{flex:1;height:44px;accent-color:var(--red)}
+.cars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:22px 0}
+.cars button{direction:ltr;min-height:60px;border-radius:6px;border:1px solid var(--line);background:var(--bg);font-weight:700;font-size:clamp(15px,1.7vw,19px);padding:6px 10px}
+.cars [aria-pressed=true]{background:var(--ink);color:#161617;border-color:var(--ink)}
+#ci ul{margin:12px 0 16px;padding-inline-start:20px}#ci li{padding:3px 0}#ci li::marker{color:var(--red)}
+@media(max-width:640px){.ba{grid-template-columns:minmax(0,1fr)}.cmp{width:min(100%,340px);margin:auto}}
+</style>
+<section id="cars"><div class="w ba">
+  <div class="cmp">
+    <div class="cm" id="cm"><video id="bv" playsinline muted loop preload="metadata"></video><canvas id="bc" width="540" height="960"></canvas>
+      <em class="l">قبل</em><em class="r">بعد</em><input id="wipe" type="range" min="0" max="100" value="50" aria-label="اسحب وقارن قبل وبعد"><hr></div>
+    <div class="bar"><button type="button" id="bp">شغل</button><input id="bs" type="range" min="0" max="100" step="0.1" value="0" aria-label="مكان الفيديو"><button type="button" id="bm">الصوت</button></div>
+  </div>
+  <div>
+    <h2 class="rv">اسحب الخط والفيديو شغال</h2>
+    <p class="mut" style="margin-top:12px;max-width:36em">فيديوهات عربيات منشورة لصناع محتوى، خدتها وعملت لها مونتاج من الأول. الشمال الفيديو الأصلي واليمين شغلي وفي نفس الثانية.</p>
+    <div class="cars" id="cars-b"></div>
+    <div id="ci"></div>
+  </div>
+</div></section>
+
+
+
+<style>
+#cv{padding:0;background:#000}
+.js #cv{height:620vh}#cv .pin{position:relative;overflow:clip}.js #cv .pin{position:sticky;top:0;height:100vh;height:100svh}
+.lb{position:absolute;inset-inline:0;height:11vh;background:#000;z-index:3;display:flex;align-items:center}.lb.a{top:0;height:124px;padding-top:62px}.lb.z{bottom:0}
+.js .lb.a{transform:translateY(calc((1 - var(--o,0))*-100%))}.js .lb.z{transform:translateY(calc((1 - var(--o,0))*100%))}
+.lb .w{width:100%;display:flex;gap:10px;justify-content:space-between;align-items:center}.lb .b{min-height:44px;padding:0 18px;font-size:17px}
+.roll{position:absolute;top:0;inset-inline:0;will-change:transform}
+.cr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:0 clamp(14px,2.4vw,34px);align-items:baseline;transform-origin:50% 50%;padding-block:5px}
+.roll .w{padding-inline-end:max(27vw,16px)}
+.cr dt{text-align:end;color:var(--mut);font-size:clamp(14px,1.5vw,19px)}.cr dd{margin:0;font-family:Sh,Lz,Be,sans-serif;font-variation-settings:"wght" 850;font-synthesis:none;font-size:clamp(26px,3.3vw,46px);line-height:1.2}.cr dt{font-size:clamp(17px,1.6vw,21px)!important}
+.cr small{display:block;font-family:Be,sans-serif;font-variation-settings:normal;font-weight:400;font-size:clamp(16px,1.35vw,19px);color:var(--mut);line-height:1.6}
+.cr.big{display:block;text-align:center;padding-block:0 6vh}.cr.big b{display:block;font-weight:400;font-size:clamp(64px,10.5vw,150px);line-height:1.2;white-space:nowrap}
+.cr.gap{padding-top:9vh}.cr.end{display:block;text-align:center;padding-top:20vh;font-size:clamp(18px,2vw,24px);font-weight:700}
+.st{position:absolute;z-index:2;inset-inline-end:max(4vw,16px);top:50%;height:58vh;aspect-ratio:9/16;transition:opacity .5s;transform:translateY(-50%);border-radius:6px;overflow:hidden;background:#111}
+.st img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(0 0 100% 0)}.st img{inset-inline-start:0}.st img.on{clip-path:inset(0);transition:clip-path .7s cubic-bezier(.7,0,.15,1)}
+@media(max-width:760px){.roll .w{padding-inline-end:max(4vw,16px)}.st{inset:0;height:auto;aspect-ratio:auto;transform:none;opacity:.3;filter:blur(9px);border-radius:0;z-index:0}.lb .b{padding:0 14px;font-size:14px}}
+html:not(.js) .roll,html:not(.js) .lb{position:static;height:auto}html:not(.js) .st{display:none}html:not(.js) .roll .w{padding-inline-end:max(4vw,16px)}html:not(.js) #cv .pin{padding-block:40px}html:not(.js) .cr.end{display:none}
+</style>
+<section id="cv"><div class="pin" id="cvp">
+  <div class="lb a"><div class="w"><h2 style="font-size:28px">السي في</h2><a class="b" href="#contact">عدي التتر</a></div></div>
+  <div class="st" id="st" aria-hidden="true"></div>
+  <div class="roll" id="roll"><dl class="w" id="crs" style="margin-block:0"></dl></div>
+  <div class="lb z"><div class="w"><span class="mut" style="font-size:14px">انزل والتتر يمشي</span><a class="b m" href="Mostafa_Akram_CV.pdf" download>نزل السي في PDF</a></div></div>
+</div></section>
+
+<style>
+#contact{background:var(--deep);color:#fff}
+#contact .w{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 40px;align-items:center}
+#contact h2{font-size:clamp(46px,8vw,104px);line-height:1.1}#contact .b{background:#fff;color:#1a0004;border-color:#fff;min-height:60px;font-size:18px;padding:0 34px}
+#contact dl{display:grid;gap:4px;margin:18px 0 0;font-size:17px}#contact dd{margin:0}
+footer{padding-block:24px 40px;font-size:14px;color:var(--mut)}
+@media(max-width:640px){#contact .w{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="contact"><div class="w">
+  <div><h2>عندك فيديو محتاج مونتاج؟</h2>
+  <dl><dd><span>واتساب</span> <bdi>+20 102 380 3588</bdi></dd><dd><span>إيميل</span> <bdi>mostafaakram2004@gmail.com</bdi></dd></dl></div>
+  <a class="b" href="https://wa.me/201023803588" target="_blank" rel="noopener">ابعتلي على واتساب</a>
+</div></section>
+<footer><div class="w">فيديوهات العربيات مونتاج تاني لفيديوهات منشورة، والأصل ملك أصحابها وموجود على حساباتهم.</div></footer>
+
+<style>
+dialog{border:0;padding:0;margin:auto;background:var(--panel);color:var(--ink);border-radius:10px;width:min(920px,94vw);max-height:94vh;max-height:94dvh;overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.86)}
+.dg{display:grid;grid-template-columns:auto minmax(0,1fr)}
+.dg video{height:min(88vh,860px);aspect-ratio:9/16;background:#000;display:block}
+.di{padding:clamp(18px,3vw,34px);display:flex;flex-direction:column;gap:12px}.di h3{font-size:clamp(32px,3.6vw,46px);line-height:1.2}
+.di ul{margin:0;padding-inline-start:20px}.di li::marker{color:var(--red)}.dn{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:14px}.dn .b{padding:0 16px}
+@media(max-width:700px){.dg{grid-template-columns:minmax(0,1fr)}.dg video{height:auto;width:100%;max-height:72vh;object-fit:contain}}
+</style>
+<dialog id="d" aria-labelledby="dt"><div class="dg"><video id="dv" controls playsinline></video>
+<div class="di"><h3 id="dt"></h3><p class="mut" id="dc"></p><p id="dp"></p><ul id="dl"></ul>
+<div class="dn"><button type="button" class="b m" id="dx" autofocus>اقفل</button><button type="button" class="b" id="dk">السابق</button><button type="button" class="b" id="dj">التالي</button></div></div></div></dialog>
+
+<style>
+#cur{position:fixed;inset:auto;left:0;top:0;margin:0;padding:0;border:0;background:none;overflow:visible;pointer-events:none;width:0;height:0;color:#fff;opacity:0}
+.fine,.fine *{cursor:none!important}.fine #dv{cursor:auto!important}.fine #cur.show{opacity:1}
+#cur svg{position:absolute;overflow:visible;opacity:0;transform:scale(.4) rotate(-20deg);transition:opacity .12s,transform .22s cubic-bezier(.2,1.6,.4,1)}
+#cur[data-m=arrow] .c0,#cur[data-m=link] .c0,#cur[data-m=blade] .c1,#cur[data-m=trim] .c2,#cur[data-m=play] .c3{opacity:1;transform:none}
+#cur .c0{left:-3px;top:-3px}#cur .c0 path{fill:#fff;stroke:#111;transition:fill .15s}#cur[data-m=link] .c0{transform:scale(1.25)}#cur[data-m=link] .c0 path{fill:var(--red)}
+#cur .c1{left:-14px;top:-34px}#cur .c2{left:-22px;top:-14px}#cur .c3{left:-38px;top:-38px}
+#cur span{position:absolute;left:18px;top:16px;background:#fff;color:#141414;font:700 15px/1 Be,sans-serif;padding:6px 9px;border-radius:4px;white-space:nowrap;opacity:0;direction:ltr}#cur[data-l] span{opacity:1}
+#cur[data-m=play] span{left:-38px;top:-38px;width:76px;height:76px;border-radius:50%;background:none;color:#fff;display:grid;place-items:center;font-size:18px;padding:22px 0 0}
+#cur em{position:absolute;left:-1px;top:-30px;width:2px;height:60px;background:var(--red);opacity:0}
+</style>
+<div id="cur" data-m="arrow" aria-hidden="true"><svg class="c0" width="26" height="30" viewBox="0 0 26 30"><path d="M3 3l19 11-8.600 2.200L9.600 25z" stroke-width="2.200" stroke-linejoin="round"/></svg>
+<svg class="c1" width="28" height="36" viewBox="0 0 28 36"><path d="M4 4h20v18l-10 12L4 22z" fill="#fff" stroke="#111" stroke-width="2"/><path d="M9 10h10M9 15h10" stroke="#111" stroke-width="2"/><path d="M4 22h20" stroke="#ff3141" stroke-width="3"/></svg>
+<svg class="c2" width="44" height="28" viewBox="0 0 44 28"><path d="M22 2v24" stroke="#ff3141" stroke-width="4"/><path d="M15 6L4 14l11 8zM29 6l11 8-11 8z" fill="#fff" stroke="#111" stroke-width="2" stroke-linejoin="round"/></svg>
+<svg class="c3" width="76" height="76" viewBox="0 0 76 76"><circle cx="38" cy="38" r="37" fill="#ff3141"/><path d="M32 15l16 9.500-16 9.500z" fill="#fff"/></svg><span></span><em></em></div>
+
 <script>
 {
-const P=[
- {id:'lynk',k:'lynk',car:'Lynk & Co 900',credit:'الفيديو الأصلي على حساب @maged.gad',len:'1:23',
-  note:'الفيديو الأصلي 5 دقايق وأنا عملت منه نسخة قصيرة 83 ثانية من أول دقيقة وجزء السعر. شلت الكابشن القديم كله وعملت مكانه كابشن جديد.',
-  done:['اسم العربية ورا العربية في أول لقطة','إضاءة على الكراسي والشاشة والآرم ريست والليج ريست والهيد ريست وقت ما بيتكلم عنهم','الشاسيه والبطارية طالعين فوق الفيديو والأرقام بتعد مع كلامه','السعر مليان فلوس حقيقية','كابشن على كل كلمة وساوند إفكتس']},
- {id:'sq9',k:'sq9',car:'Audi SQ9',credit:'الفيديو الأصلي على حساب @sadacars',len:'2:20',
-  note:'فيديو من معرض أودي. كل ما تتكلم عن حاجة في العربية بتظهر على الشاشة وقتها.',
-  done:['تايتل AUDI SQ9 في الأول','جرافيك quattro للدفع الرباعي','لابلز على القطع زي AIR SUSPENSION وBRAKE SYSTEM وMATRIX LED','إضاءة على الفوانيس','كابشن وساوند إفكتس']},
- {id:'ls9',k:'ls9',car:'IM LS9',credit:'الفيديو الأصلي على حساب @mahmoud.khairy61',len:'2:05',
-  note:'هنا رتبت اللقطات من جديد عشان كل لقطة تيجي مع الكلام بتاعها بالظبط. عشان كده هتلاقي الصورة مختلفة بين النسختين في نفس الثانية.',
-  done:['افتتاحية بكارت LS9','جرافيكس للمواصفات زي 22 بوصة وZERO GRAVITY و510 حصان','عداد للسعر','كابشن بكلمة ملونة في كل جملة','ساوند إفكتس على كل رقم']},
- {id:'chrysler',k:'chr',car:'Chrysler 300 SRT',credit:'الفيديو الأصلي على حساب @3m_ros_',len:'2:03',
-  note:'فيديو عن عيوب عربية مستعملة. الفكرة إن اللي بيتفرج يشوف العيب على طول وهو بيسمعه.',
-  done:['إضاءة حمرا على كل عيب زي الكرسي المقطوع والشاشة','تايتل للسلسلة في الأول','لابلز على القطع وكارت MOPAR في الآخر','كابشن وساوند إفكتس وانتقالات']}
+const $=i=>document.getElementById(i), calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const CAT={ads:'إعلانات منتجات ومحلات',mo:'موشن وكلام للكاميرا',dr:'فساتين',st:'سكتشات وكواليس',car:'عربيات'};
+const CD={ads:'فكرة وإيقاع سريع وقفلة فيها طريقة الطلب.',mo:'خرايط وأرقام ورسومات بتشرح الكلام وقت ما بيتقال.',dr:'حكاية الفستان من الاسكتش لحد المحل.',st:'أكتر من شخصية في كادر واحد، وإزاي الشغل بيتعمل.',car:'مونتاج تاني لفيديوهات منشورة، ومعاها الأصل للمقارنة.'};
+const W=[
+{k:'nuts',c:'ads',t:'مكسرات Routiva',by:'Routiva',len:'0:52',p:'إعلان قصير بقصة. واحد قاعد لوحده بالليل، ومن أول حبة مكسرات بيدخل دنيا تانية.',d:['تلوين ليلي بارد قصاد مشهد دهبي','مكسرات طايرة حواليه في المشهد الخيالي','رسايل الموبايل ظاهرة على الشاشة','قفلة بالمنتج والاسم']},
+{k:'nahed',c:'ads',t:'بريك المكسرات',by:'Routiva',len:'0:54',p:'يوم شغل كله مكالمات، لحد ما الأوردر يوصل وتاخد بريك.',d:['كلام كبير ورا البنت في المشهد','بطارية مرسومة بتشحن مع أول حباية','اسم كل نوع مع لقطته','قفلة بالخصم والموقع والرقم']},
+{k:'shadow',c:'mo',t:'علم الكنوز: الظل',by:'مجموعة إيمان المصري',len:'2:17',p:'حلقة عن الجزء اللي كل واحد بيخبيه من نفسه، والفكرة كلها معمولة بالضل والنور.',d:['كل كلمة بترمي ضلها على الحيطة','عسكري شطرنج ضله بيبقى وزير','كلمات دهب مستخبية في أدراج','أسئلة بتتكتب جنب المتكلمة']},
+{k:'podcast',c:'mo',t:'الزراعة العضوية',by:'مجموعة إيمان المصري',len:'0:47',p:'لقطة من بودكاست اتحولت لريل. كل معلومة بتتقال ليها رسمة تشرحها.',d:['أعمدة تكلفة 3D بتطلع مع الكلام','خريطة مصر بتخضر','كلام بالخط العربي على الكلمات المهمة','كروت صور جنب المتكلم']},
+{k:'kholoud',c:'dr',t:'فستان خلود',by:'Sohila Fashion Design',len:'1:12',p:'حكاية فستان خطوبة في 10 أيام، من الاسكتش لحد يوم الاستلام.',d:['الاسكتش بيتحول للفستان الحقيقي','تقطيع بين كلام العروسة والبروفات','ألوان هادية ماشية مع لون الفستان']},
+{k:'atelier',c:'dr',t:'جولة في الأتيليه',by:'أتيليه العروسة',len:'0:57',p:'جولة جوه المحل، وكل ستايل فستان باسمه.',d:['كارت خصم متعلق بخيط','عداد كبير لعدد الفساتين','اسم كل ستايل بلون الفستان نفسه','انتقالات سريعة بين أقسام المحل']},
+{k:'gta',c:'st',t:'براوة عليك',by:'TO BE',len:'0:38',p:'سكتش دعاية للاستوديو بشكل لعبة. ممثل واحد عامل الشخصيتين.',d:['الشخصيتين في نفس الكادر','واجهة لعبة بفلوس ونجوم وخريطة','الفلوس بتنقص وتزيد مع الحوار']},
+{k:'treasure',c:'mo',t:'علم الكنوز في فك الرموز',by:'مجموعة إيمان المصري',len:'1:40',p:'فيديو تعريفي بكتاب. كلام للكاميرا، والموشن هو اللي بيمسك المتفرج.',d:['شبكة صور بتتقلب في الأول','عملات دهب حوالين المتكلمة','كروت للحيوانات والصفات','خانة تعليقات في الآخر']},
+{k:'bride',c:'dr',t:'برومو العروسة',by:'Sohila Fashion Design',len:'0:22',p:'تشويقة لفستان لسه محدش شافه.',d:['خيط دهب بيرسم الفستان','كلمات بخط اليد ورا البنت','إيقاع بطيء ولقطات قريبة للدانتيل']},
+{k:'holland',c:'ads',t:'Routiva في هولندا',by:'Routiva',len:'1:06',p:'تغطية معرض في هولندا، بتبدأ من مصر على الكرة الأرضية.',d:['خريطة ومسار السفر من مصر لهولندا','صور الزوار بشكل بولارويد','كروت فيديو بتلف في الفراغ']},
+{k:'seif',c:'ads',t:'تمر المجدول',by:'Routiva',len:'0:32',p:'إعلان منتج هادي، كله لقطات قريبة للتمر والعلبة.',d:['تلوين دافي والضلمة حوالين المنتج','كلام دهبي ماشي مع كل لقطة','تاج مرسوم على ملك التمور','قفلة باللوجو وطرق الطلب']},
+{k:'chicken',c:'mo',t:'مشروع دواجن',by:'مجموعة إيمان المصري',len:'0:34',p:'معلومة عن مشروع إنتاج في نص دقيقة.',d:['عداد لرأس المال','الاسم بقصة ستيكر','ليستة بتتعلم مع الكلام']},
+{k:'bts',c:'st',t:'كواليس تغطية معرض',by:'TO BE',len:'1:11',p:'إزاي فريق الاستوديو بيغطي معرض كامل.',d:['زووم من الفضا لحد مكان المعرض','فواصل مرقمة لكل قسم','صورة جوه شاشة الكاميرا']},
+{k:'honey',c:'ads',t:'عسل Routiva',by:'Routiva',len:'0:43',p:'إعلان منتج بمقدمة ولقطات استخدام.',d:['اسم كل نوع مع لقطته','لقطات قريبة للعسل','كارت خصم وتواصل في الآخر']},
+{k:'poultry',c:'mo',t:'قبل ما تبدأ مشروعك',by:'مجموعة إيمان المصري',len:'0:41',p:'ريل نصايح، والمعلومات طالعة فوق المتكلم.',d:['كروت مقارنة ومصاريف','3 خطوات بكروت بتتكتب','مقدمة بعداد 500 ألف']},
+{k:'sale20',c:'ads',t:'خصم أتيليه العروسة',by:'أتيليه العروسة',len:'0:30',p:'إعلان عرض سريع جوه المحل.',d:['انتقالات سريعة بين أقسام المحل','رقم الخصم والأسعار على الشاشة','كلمة واحدة على كل فستان']},
+{k:'ls9',c:'car',t:'IM LS9',by:'@mahmoud.khairy61',len:'2:05',p:'مراجعة عربية. رتبت اللقطات من جديد عشان كل لقطة تيجي مع كلامها.',d:['كشف زي الأشعة على العربية وهي بتلف، والموتور والبطارية باينين جواها','عداد للسعر لكل نسخة','أرقام الأداء وقاعدة العجلات معدن 3D','إضاءة على الجنط والشاشة وزراير الكرسي']}
 ];
+const C=[
+{k:'lynk',t:'Lynk & Co 900',by:'@maged.gad',p:'الفيديو الأصلي 5 دقايق ونص، عملت منه نسخة 83 ثانية.',d:['اسم العربية وكل رقم عناوين معدن 3D','كل جزء بينور وقت ما بيتكلم عنه','كشف زي الأشعة على العربية نفسها بيبين الموتورين والبطارية والسماعة من جوه']},
+{k:'rs5',t:'Audi RS5',by:'@carsbyrawia',p:'مراجعة عربية في حلبة ياس.',d:['RS5 مجسمة وراها في أول لقطة','كشف زي الأشعة على العربية الحقيقية بيبين الموتور ونقل الحركة جواها','عداد للعزم ومقارنة بالجيل اللي فات']},
+{k:'sq9',t:'Audi SQ9',by:'@sadacars',p:'فيديو من معرض أودي.',d:['كشف زي الأشعة على العربية بيبين موتور V8 والتعليق الهوائي والفرامل','إضاءة على الموتور والكاليبر والشاشات وقت الكلام','أرقام القوة لنسختين Q9 وSQ9']},
+{k:'chr',t:'Chrysler 300 SRT',by:'@3m_ros_',p:'فيديو عن عيوب عربية مستعملة، فالمتفرج يشوف العيب وهو بيسمعه.',d:['كل عيب بينور في مكانه بالظبط وبيفضل ماشي معاه، من يد الباب للسقف','اسم القطعة وحالتها مع كل لقطة','كشف زي الأشعة على نقل الحركة، وانتقالات بتعدي من جوه العداد والشاشة']}
+];
+const byK={};W.forEach(x=>byK[x.k]=x);C.forEach(x=>byK[x.k]={...x,c:'car'});
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-document.getElementById('projects').innerHTML=P.map(p=>`
-<section class="band" id="${p.id}">
-  <div class="ph"><h2 class="en">${esc(p.car)}</h2><div><span class="chip">re-edit</span><span class="chip en">${p.len}</span></div></div>
-  <div class="grid">
-    <div>
-      <div class="reel">
-        <video src="media/${p.k}_compare.mp4" poster="media/${p.k}_a1.jpg" controls playsinline preload="metadata"></video>
-        <span class="tag b">BEFORE</span><span class="tag a">AFTER</span>
-      </div>
-      <div class="cap">الفيديو كامل. الأصلي على الشمال والمونتاج على اليمين والصوت من النسخة بعد المونتاج.</div>
-    </div>
-    <div class="side">
-      <div>
-        <h3>اسحب وقارن</h3>
-        <div class="cmp" data-k="${p.k}" style="--p:50%">
-          <img class="bi" src="media/${p.k}_b0.jpg" alt="قبل"><img class="aft ai" src="media/${p.k}_a0.jpg" alt="بعد">
-          <span class="tag b">BEFORE</span><span class="tag a">AFTER</span>
-          <div class="bar"></div><input type="range" min="0" max="100" value="50" aria-label="قبل وبعد ${esc(p.car)}"><div class="knob">⇆</div>
-        </div>
-        <div class="thumbs">${[0,1,2].map(j=>`<button type="button" data-k="${p.k}" data-j="${j}" aria-pressed="${j?'false':'true'}" aria-label="لقطة ${j+1}"><img src="media/${p.k}_a${j}.jpg" alt=""></button>`).join('')}</div>
-      </div>
-      <div>
-        <p>${esc(p.note)}</p>
-        <h3>عملت إيه</h3>
-        <ul class="done">${p.done.map(d=>`<li>${esc(d)}</li>`).join('')}</ul>
-      </div>
-      <div class="credit">${esc(p.credit)}</div>
-    </div>
-  </div>
-</section>`).join('');
 
-document.querySelectorAll('.cmp input').forEach(r=>{
-  const c=r.closest('.cmp');
-  r.addEventListener('input',()=>{c.classList.remove('hint');c.style.setProperty('--p',r.value+'%')});
-});
-document.querySelectorAll('.thumbs button').forEach(b=>b.addEventListener('click',()=>{
-  const k=b.dataset.k,j=b.dataset.j,c=document.querySelector(`.cmp[data-k="${k}"]`);
-  c.querySelector('.bi').src=`media/${k}_b${j}.jpg`;c.querySelector('.ai').src=`media/${k}_a${j}.jpg`;
-  b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
-}));
-document.querySelectorAll('video').forEach(v=>v.addEventListener('play',()=>document.querySelectorAll('video').forEach(o=>{if(o!==v)o.pause()})));
-const h=document.getElementById('hero');
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-  setTimeout(()=>h.style.setProperty('--p','22%'),700);
-  setTimeout(()=>{if(h.classList.contains('hint'))h.style.setProperty('--p','50%')},1700);
-}
+/* الشوريل: القطعات الحقيقية (مشروع، بداية، نهاية بالثانية) */
+const Q=1.7143/8,E='bride4 bride4 bride4 kholoud4 nuts4 nuts4 nuts4 _4 nuts6 nuts2 lynk3 lynk3 rs52 rs53 rs53 ls92 podcast3 podcast3 podcast2 holland3 holland3 holland2 treasure3 treasure3 treasure2 gta3 gta3 gta2 kholoud4 kholoud4 chicken3 chicken3 poultry2 honey3 honey3 sale202 bts3 bts3 sale202 chr3 sq93 sq92 bride3 nuts3 nuts2'.split(' ');
+const T=32.57;let n=0;const S=E.map(e=>{const k=e.slice(0,-1),a=n*Q;n+=+e.slice(-1);return{k,a,b:n*Q}}).filter(s=>s.k!=='_');
+const G=[];S.forEach(s=>{const g=G[G.length-1];if(g&&g.k===s.k&&Math.abs(g.b-s.a)<.01)g.b=s.b;else G.push({...s})});
+const pc=x=>(x/T*100).toFixed(3)+'%';
+const SH={bride:'برومو',nuts:'مكسرات',kholoud:'فستان',lynk:'لينك',rs5:'RS5',sq9:'SQ9',ls9:'LS9',podcast:'بودكاست',holland:'هولندا',treasure:'كنوز',gta:'سكتش',chicken:'دواجن',honey:'عسل',bts:'كواليس'};
+$('v1').innerHTML=S.map((s,i)=>`<div style="left:${pc(s.a)};width:${pc(s.b-s.a)};--c:var(--${byK[s.k].c})"><u style="background-position:${(i/(S.length-1)*100).toFixed(3)}% 0"></u></div>`).join('')+G.filter(g=>g.b-g.a>1.2).map(g=>`<span style="left:${pc(g.a)};width:${pc(g.b-g.a)}">${SH[g.k]||''}</span>`).join('');
+$('ruler').innerHTML=[0,5,10,15,20,25,30].map(s=>`<span style="left:${pc(s)}">0:${String(s).padStart(2,'0')}</span>`).join('');
+$('key').innerHTML=Object.entries(CAT).map(([k,v])=>`<span style="--c:var(--${k})">${v}</span>`).join('');
+const WV=[6,7,13,22,22,93,32,25,28,32,97,46,89,26,28,87,33,96,24,24,39,34,96,22,27,78,54,90,32,32,29,22,89,41,46,28,22,76,50,91,26,24,71,59,86,40,32,40,39,30,27,27,24,29,78,90,67,66,68,75,99,70,88,69,77,85,80,82,66,66,98,74,85,65,63,70,65,88,62,61,83,76,92,62,62,59,57,91,73,63,60,57,91,65,90,61,57,85,60,91,63,61,61,57,84,47,39,30,28,80,69,61,62,60,74,76,65,59,57,76,72,82,69,61,70,82,78,76,60,62,65,78,75,60,57,85,74,81,63,61,56,62,87,68,61,59,54,91,74,77,58,58,79,70,82,61,57,58,55,81,46,35,44,25,92,65,57,60,59,91,58,65,57,57,83,61,87,61,61,80,76,87,62,60,67,58,81,61,58,65,83,84,69,59,58,55,74,76,66,58,57,66,83,84,67,55,62,80,74,74,61,54,61,64,69,43,32,29,43,84,60,58,61,54,89,64,58,56,59,81,69,78,60,59,88,64,87,62,61,66,66,90,61,58,71,75,84,67,54,48,40,56,40,34,26,19,20,16,11,3];
+$('wave').setAttribute('viewBox',`0 0 ${WV.length} 100`);$('wave').innerHTML='<path fill="#4fbf9f" d="'+WV.map((v,i)=>`M${i+.1} ${50-v*.46}h.8V${50+v*.46}h-.8z`).join('')+'"/>';
+const R=$('reel');let cur='',drag=false;
+const tick=()=>{const t=R.currentTime;$('ph').style.left=pc(t);if(!drag)$('seek').value=t;let s=S.find(s=>t>=s.a&&t<s.b)||(t<8?S[7]:null);const k=s?s.k:'';if(k!==cur){cur=k;const x=byK[k];$('now').style.visibility=x?'visible':'hidden';if(x){$('now').style.setProperty('--c',`var(--${x.c})`);$('nowb').textContent=x.t}}requestAnimationFrame(tick)};
+$('now').style.setProperty('--c','var(--dr)');requestAnimationFrame(tick);
+$('seek').addEventListener('input',e=>{drag=true;R.currentTime=+e.target.value});$('seek').addEventListener('change',()=>{drag=false});
+const lab=()=>{$('pp').textContent=R.paused?'شغل':'وقف'};R.addEventListener('play',lab);R.addEventListener('pause',lab);
+$('pp').onclick=()=>R.paused?R.play().catch(()=>{}):R.pause();
+$('snd').onclick=()=>{R.muted=!R.muted;if(!R.muted){if(R.paused||R.currentTime>8)R.currentTime=0;R.play().catch(()=>{})}$('snd').textContent=R.muted?'شغل الصوت':'اقفل الصوت';$('snd').setAttribute('aria-pressed',String(!R.muted))};
+$('nowb').onclick=()=>{if(!byK[cur])return;if(C.some(x=>x.k===cur)){car(cur);$('cars').scrollIntoView()}else location.hash=cur};
+if(!calm)R.play().catch(()=>{});lab();
+
+/* إضاءة حوالين الشاشة وضربة مع كل قطعة */
+const M=$('mon'),fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+if(!calm){const ax=$('amb').getContext('2d');setInterval(()=>{if(!document.hidden&&scrollY<innerHeight&&R.readyState>1)ax.drawImage(R,0,0,18,32)},90);
+let ci=-1;const beat=()=>{const t=R.currentTime,i=S.findIndex(s=>t>=s.a&&t<s.b);if(i!==ci){ci=i;if(i>=0&&!R.paused&&t>6.8)R.animate([{transform:'scale(1.07)'},{transform:'none'}],{duration:260,easing:'cubic-bezier(.2,.8,.2,1)'})}requestAnimationFrame(beat)};beat();
+if(fine)document.querySelector('.hero').addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;M.style.transform=`rotateY(${x*14}deg) rotateX(${-y*10}deg)`;M.style.transition='transform .3s ease-out'})}
+
+/* الشغل */
+const tile=(x,i)=>`<a class="t" href="#${C.some(y=>y.k===x.k)?'cars':x.k}" data-k="${x.k}" style="--c:var(--${x.c});--i:${i}"><span class="p" style="view-transition-name:t-${x.k}"><img src="media/${x.k}.jpg" alt="" loading="lazy"><video data-s="media/${x.k}_loop.mp4" muted loop playsinline preload="none"></video>${x.len?`<time>${x.len}</time>`:''}</span><strong>${esc(x.t)}</strong><small>${x.by[0]==='@'?`<bdi>${esc(x.by)}</bdi>`:esc(x.by)}</small><p>${esc(x.p)}</p></a>`;
+const inC=c=>c==='car'?[...C.map(x=>byK[x.k]),byK.ls9]:W.filter(x=>x.c===c);
+$('g').innerHTML=Object.keys(CAT).map(c=>`<div class="cat${inC(c).length<3?' h':inC(c).length<4?' k':''}" data-c="${c}" style="--c:var(--${c})"><div class="ch"><h3>${CAT[c]}</h3><p class="mut">${CD[c]}</p></div><div class="g${inC(c).length>5?' six':inC(c).length>4?' five':''}">${inC(c).map(tile).join('')}</div></div>`).join('');
+$('chips').innerHTML=[['','الكل',W.length+C.length],...Object.entries(CAT).map(([k,v])=>[k,v,inC(k).length])].map(([k,v,n])=>`<button type="button" data-c="${k}" aria-pressed="${!k}" style="--c:${k?`var(--${k})`:'var(--red)'}"><span>${v}</span><small>${n}</small></button>`).join('');
+const filt=c=>{document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.c===c)));$('g').classList.toggle('solo',!!c);document.querySelectorAll('.cat').forEach(e=>{e.classList.toggle('on',e.dataset.c===c);if(e.dataset.c===c)e.querySelectorAll('.t').forEach(t=>t.classList.add('in'))})};
+$('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(!calm&&document.startViewTransition)document.startViewTransition(()=>filt(b.dataset.c));else filt(b.dataset.c)};
+$('g').addEventListener('click',e=>{const a=e.target.closest('.t');if(a&&a.getAttribute('href')==='#cars')car(a.dataset.k)});
+if(!calm){const go=v=>{if(!v.src)v.src=v.dataset.s;v.play().then(()=>v.classList.add('on')).catch(()=>{})},no=v=>{v.classList.remove('on');v.pause()};
+if(fine)document.querySelectorAll('.t').forEach(t=>{const v=t.querySelector('video');t.addEventListener('pointerenter',()=>go(v));t.addEventListener('pointerleave',()=>no(v));t.addEventListener('focus',()=>go(v));t.addEventListener('blur',()=>no(v))});
+else{const io=new IntersectionObserver(es=>es.forEach(({target:v,isIntersecting:on})=>{clearTimeout(v.w);if(on)v.w=setTimeout(()=>go(v),900);else no(v)}),{rootMargin:'-42% 0px -42% 0px'});document.querySelectorAll('.t video').forEach(v=>io.observe(v))}}
+
+if(!calm){const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.t').forEach(x=>ro.observe(x));document.querySelectorAll('.rv').forEach(x=>ro.observe(x.parentNode));
+new MutationObserver(ms=>ms.forEach(m=>m.target.querySelector(':scope>.rv')?.classList.toggle('in',m.target.classList.contains('in')))).observe(document.body,{subtree:true,attributeFilter:['class']});
+if(fine)document.querySelectorAll('.t').forEach(t=>{const p=t.querySelector('.p');t.addEventListener('pointermove',e=>{const b=p.getBoundingClientRect();p.style.transform=`perspective(800px) rotateY(${((e.clientX-b.left)/b.width-.5)*14}deg) rotateX(${-((e.clientY-b.top)/b.height-.5)*10}deg) scale(1.03)`});t.addEventListener('pointerleave',()=>{p.style.transform=''})})}
+
+/* الفيديو كامل */
+const D=$('d'),V=$('dv');let di=0;
+const open=k=>{di=W.findIndex(x=>x.k===k);const x=W[di];if(!x)return;$('dt').textContent=x.t;$('dc').innerHTML=`<span>${x.c==='car'?'الفيديو الأصلي على حساب':'العميل:'}</span> <bdi>${esc(x.by)}</bdi>`;$('dp').textContent=x.p;$('dl').innerHTML=x.d.map(s=>`<li>${esc(s)}</li>`).join('');V.poster=`media/${k}.jpg`;V.src=`media/${k}.mp4`;R.pause();$('bv').pause();if(!D.open){const p=document.querySelector(`.t[href="#${k}"] .p`);if(!calm&&document.startViewTransition&&p&&p.getBoundingClientRect().bottom>0&&p.getBoundingClientRect().top<innerHeight){const old=p.style.viewTransitionName;p.style.viewTransitionName='shot';document.startViewTransition(()=>{p.style.viewTransitionName='none';V.style.viewTransitionName='shot';D.showModal()}).finished.finally(()=>{V.style.viewTransitionName='';p.style.viewTransitionName=old})}else D.showModal()}V.play().catch(()=>{})};
+const route=()=>{const k=location.hash.slice(1);if(W.some(x=>x.k===k))open(k);else if(D.open)D.close()};
+const step=s=>{location.hash=W[(di+s+W.length)%W.length].k};
+$('dx').onclick=()=>D.close();$('dj').onclick=()=>step(1);$('dk').onclick=()=>step(-1);
+D.addEventListener('click',e=>{if(e.target===D)D.close()});
+D.addEventListener('close',()=>{V.pause();V.removeAttribute('src');V.load();if(byK[location.hash.slice(1)])history.replaceState(null,'','#work')});
+addEventListener('hashchange',route);
+
+/* قبل وبعد */
+const B=$('bv'),cx=$('bc').getContext('2d'),P=new Image();
+const draw=()=>{if(B.readyState>1)cx.drawImage(B,B.videoWidth/2,0,B.videoWidth/2,B.videoHeight,0,0,540,960)};
+P.onload=()=>{if(B.readyState<2||B.currentTime===0)cx.drawImage(P,P.naturalWidth/2,0,P.naturalWidth/2,P.naturalHeight,0,0,540,960)};
+const loop=()=>{if(!B.paused){draw();if(B.duration)$('bs').value=B.currentTime/B.duration*100}requestAnimationFrame(loop)};requestAnimationFrame(loop);
+B.addEventListener('seeked',draw);
+$('cars-b').innerHTML=C.map(x=>`<button type="button" data-k="${x.k}">${esc(x.t)}</button>`).join('');
+const car=(k,play=true)=>{const x=C.find(c=>c.k===k);document.querySelectorAll('#cars-b button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===k)));
+B.poster=P.src=`media/${k}_ba.jpg`;B.src=`media/${k}_ba.mp4`;$('bs').value=0;$('ci').innerHTML=`<p>${esc(x.p)}</p><ul>${x.d.map(s=>`<li>${esc(s)}</li>`).join('')}</ul><p class="mut"><span>الفيديو الأصلي على حساب</span> <bdi>${x.by}</bdi></p>`;if(play)B.play().catch(()=>{})};
+$('cars-b').onclick=e=>{const b=e.target.closest('button');if(b)car(b.dataset.k)};
+$('wipe').oninput=e=>$('cm').style.setProperty('--p',e.target.value+'%');
+$('bs').oninput=e=>{if(B.duration)B.currentTime=B.duration*e.target.value/100};
+const bl=()=>{$('bp').textContent=B.paused?'شغل':'وقف'};B.addEventListener('play',bl);B.addEventListener('pause',bl);
+$('bp').onclick=()=>B.paused?B.play().catch(()=>{}):B.pause();
+$('bm').onclick=()=>{B.muted=!B.muted;$('bm').textContent=B.muted?'الصوت':'كتم';if(!B.muted){R.muted=true;$('snd').textContent='شغل الصوت';B.play().catch(()=>{})}};
+car('lynk',false);
+if(!calm){const tw=new IntersectionObserver(([e])=>{if(!e.isIntersecting)return;tw.disconnect();const t0=performance.now(),go=t=>{const k=cl2((t-t0)/2200),v=50+Math.sin(k*Math.PI*2)*38*(1-k*.35);if(touched)return;$('cm').style.setProperty('--p',v+'%');$('wipe').value=v;if(k<1)requestAnimationFrame(go)};requestAnimationFrame(go)},{threshold:.6});tw.observe($('cm'))}
+let touched=false;const cl2=x=>Math.min(1,Math.max(0,x));$('wipe').addEventListener('pointerdown',()=>{touched=true});$('wipe').addEventListener('keydown',()=>{touched=true});
+if(!calm)new IntersectionObserver(([e])=>{if(e.isIntersecting&&!D.open)B.play().catch(()=>{});else B.pause()},{threshold:.35}).observe($('cm'));
+
+
+/* اللغة */
+const EN={"كشف زي الأشعة على العربية وهي بتلف، والموتور والبطارية باينين جواها":"A scan across the real car while it turns, with the motor and battery showing inside","كشف زي الأشعة على العربية نفسها بيبين الموتورين والبطارية والسماعة من جوه":"A scan over the real car shows both motors, the battery and the inside of a speaker","كشف زي الأشعة على العربية الحقيقية بيبين الموتور ونقل الحركة جواها":"A scan over the real car shows the engine and drivetrain inside it","كشف زي الأشعة على العربية بيبين موتور V8 والتعليق الهوائي والفرامل":"A scan over the car shows the V8, the air suspension and the brakes","كل عيب بينور في مكانه بالظبط وبيفضل ماشي معاه، من يد الباب للسقف":"Every fault lights up in its exact spot and stays tracked, from the door handle to the roof","كشف زي الأشعة على نقل الحركة، وانتقالات بتعدي من جوه العداد والشاشة":"A scan shows the drivetrain, and transitions pass through the gauges and the screen","حكاية الفستان من الاسكتش لحد المحل.":"The story of a dress, from the sketch to the shop.","بريك المكسرات":"The nuts break","يوم شغل كله مكالمات، لحد ما الأوردر يوصل وتاخد بريك.":"A workday full of calls, until the order arrives and she takes a break.","كلام كبير ورا البنت في المشهد":"Large text placed behind her in the shot","بطارية مرسومة بتشحن مع أول حباية":"A drawn battery that charges with the first bite","قفلة بالخصم والموقع والرقم":"Ends on the discount, website and phone number","تمر المجدول":"Medjool dates","إعلان منتج هادي، كله لقطات قريبة للتمر والعلبة.":"A calm product ad made of close shots of the dates and the box.","تلوين دافي والضلمة حوالين المنتج":"Warm color with the dark kept around the product","كلام دهبي ماشي مع كل لقطة":"Gold text that follows each shot","تاج مرسوم على ملك التمور":"A drawn crown on the king of dates","قفلة باللوجو وطرق الطلب":"Ends on the logo and how to order","علم الكنوز: الظل":"Book of Treasures: The Shadow","حلقة عن الجزء اللي كل واحد بيخبيه من نفسه، والفكرة كلها معمولة بالضل والنور.":"An episode about the part of ourselves we hide, told entirely with shadow and light.","كل كلمة بترمي ضلها على الحيطة":"Each word casts its shadow on the wall","عسكري شطرنج ضله بيبقى وزير":"A chess pawn whose shadow becomes a queen","كلمات دهب مستخبية في أدراج":"Gold words hidden in drawers","أسئلة بتتكتب جنب المتكلمة":"Questions written out next to the speaker","جولة في الأتيليه":"A tour of the atelier","جولة جوه المحل، وكل ستايل فستان باسمه.":"A walk through the shop, with each dress style named.","كارت خصم متعلق بخيط":"A discount tag hanging on a string","عداد كبير لعدد الفساتين":"A big counter for the number of dresses","اسم كل ستايل بلون الفستان نفسه":"Each style named in the color of the dress","مصطفى":"Mostafa","الشغل":"Work","قبل وبعد":"Before and after","السي في":"CV","تواصل":"Contact","واتساب":"WhatsApp","مونتير فيديو":"Video editor","بعمل ريلز وإعلانات وفيديوهات يوتيوب. مونتاج وموشن جرافيك وتلوين وساوند ديزاين. الشوريل ده متقطع كله من فيديوهات أنا عاملها.":"I make reels, ads and YouTube videos. Editing, motion graphics, color and sound design. This whole showreel is cut from videos I edited.","شوف الشغل":"See the work","دلوقتي على الشاشة":"On screen now","شغل الصوت":"Sound on","اقفل الصوت":"Sound off","شغل":"Play","وقف":"Pause","الصوت":"Sound","كتم":"Mute","دوس على أي فيديو يفتح كامل بالصوت وتحته اللي اتعمل فيه.":"Open any video to watch it in full with sound, with what I did listed next to it.","الكل":"All","إعلانات منتجات ومحلات":"Product and shop ads","موشن وكلام للكاميرا":"Motion and talking head","فساتين":"Fashion","سكتشات وكواليس":"Sketches and behind the scenes","عربيات":"Cars","فكرة وإيقاع سريع وقفلة فيها طريقة الطلب.":"One idea, a fast pace and an ending that says how to order.","خرايط وأرقام ورسومات بتشرح الكلام وقت ما بيتقال.":"Maps, numbers and drawings that explain the words as they are said.","حكاية الفستان من الاسكتش لحد التسليم.":"The story of a dress, from sketch to delivery.","أكتر من شخصية في كادر واحد، وإزاي الشغل بيتعمل.":"Several characters in one frame, and how the work gets made.","مونتاج تاني لفيديوهات منشورة، ومعاها الأصل للمقارنة.":"My re-edits of published videos, next to the originals.","مجموعة إيمان المصري":"Eman El Masry Group","أتيليه العروسة":"Atelier El Aroosa","مكسرات Routiva":"Routiva nuts","إعلان قصير بقصة. واحد قاعد لوحده بالليل، ومن أول حبة مكسرات بيدخل دنيا تانية.":"A short ad with a story. A man alone at night steps into another world with his first nut.","تلوين ليلي بارد قصاد مشهد دهبي":"Cold night grade against a golden scene","مكسرات طايرة حواليه في المشهد الخيالي":"Nuts flying around him in the fantasy scene","رسايل الموبايل ظاهرة على الشاشة":"Phone messages shown on screen","قفلة بالمنتج والاسم":"Ends on the product and the name","الزراعة العضوية":"Organic farming","لقطة من بودكاست اتحولت لريل. كل معلومة بتتقال ليها رسمة تشرحها.":"A podcast moment turned into a reel. Every point gets a drawing that explains it.","أعمدة تكلفة 3D بتطلع مع الكلام":"3D cost bars rising with the words","خريطة مصر بتخضر":"A map of Egypt turning green","كلام بالخط العربي على الكلمات المهمة":"Calligraphy on the key words","كروت صور جنب المتكلم":"Photo cards beside the speaker","فستان خلود":"Kholoud's dress","حكاية فستان خطوبة في 10 أيام، من الاسكتش لحد يوم الاستلام.":"An engagement dress made in 10 days, from the sketch to the day she took it home.","الاسكتش بيتحول للفستان الحقيقي":"The sketch turns into the real dress","تقطيع بين كلام العروسة والبروفات":"Cuts between the bride talking and the fittings","ألوان هادية ماشية مع لون الفستان":"Soft colors that follow the dress","براوة عليك":"Bravo to you","سكتش دعاية للاستوديو بشكل لعبة. ممثل واحد عامل الشخصيتين.":"A promo sketch for the studio styled as a video game. One actor plays both characters.","الشخصيتين في نفس الكادر":"Both characters in the same frame","واجهة لعبة بفلوس ونجوم وخريطة":"A game interface with money, stars and a map","الفلوس بتنقص وتزيد مع الحوار":"The money goes up and down with the dialogue","علم الكنوز في فك الرموز":"The science of treasures","فيديو تعريفي بكتاب. كلام للكاميرا، والموشن هو اللي بيمسك المتفرج.":"A book introduction. Talking to camera, with motion that keeps people watching.","شبكة صور بتتقلب في الأول":"A flipping photo grid to open","عملات دهب حوالين المتكلمة":"Gold coins around the speaker","كروت للحيوانات والصفات":"Cards for the animals and their traits","خانة تعليقات في الآخر":"A comment box to close","برومو العروسة":"Bridal teaser","تشويقة لفستان لسه محدش شافه.":"A teaser for a dress nobody has seen yet.","خيط دهب بيرسم الفستان":"A gold thread draws the dress","كلمات بخط اليد ورا البنت":"Handwritten words behind the model","إيقاع بطيء ولقطات قريبة للدانتيل":"Slow pace and close shots of the lace","Routiva في هولندا":"Routiva in the Netherlands","تغطية معرض في هولندا، بتبدأ من مصر على الكرة الأرضية.":"Exhibition coverage in the Netherlands that starts from Egypt on the globe.","خريطة ومسار السفر من مصر لهولندا":"A map with the route from Egypt to the Netherlands","صور الزوار بشكل بولارويد":"Visitor photos as polaroids","كروت فيديو بتلف في الفراغ":"Video cards turning in space","مشروع دواجن":"Poultry project","معلومة عن مشروع إنتاج في نص دقيقة.":"One production project explained in half a minute.","عداد لرأس المال":"A counter for the capital","الاسم بقصة ستيكر":"The name as a cut-out sticker","ليستة بتتعلم مع الكلام":"A checklist ticked with the words","كواليس تغطية معرض":"Covering an exhibition","إزاي فريق الاستوديو بيغطي معرض كامل.":"How the studio team covers a full exhibition.","زووم من الفضا لحد مكان المعرض":"A zoom from space down to the venue","فواصل مرقمة لكل قسم":"Numbered breaks for each part","صورة جوه شاشة الكاميرا":"A picture inside the camera screen","عسل Routiva":"Routiva honey","إعلان منتج بمقدمة ولقطات استخدام.":"A product ad with a presenter and shots of it in use.","اسم كل نوع مع لقطته":"The name of each kind with its shot","لقطات قريبة للعسل":"Close shots of the honey","كارت خصم وتواصل في الآخر":"An offer and contact card at the end","قبل ما تبدأ مشروعك":"Before you start a project","ريل نصايح، والمعلومات طالعة فوق المتكلم.":"An advice reel with the information appearing over the speaker.","كروت مقارنة ومصاريف":"Comparison and cost cards","3 خطوات بكروت بتتكتب":"3 steps on cards that write themselves","مقدمة بعداد 500 ألف":"An opening counter to 500 thousand","خصم أتيليه العروسة":"Atelier sale","إعلان عرض سريع جوه المحل.":"A fast offer ad filmed inside the shop.","انتقالات سريعة بين أقسام المحل":"Fast transitions between the sections of the shop","رقم الخصم والأسعار على الشاشة":"The discount and prices on screen","كلمة واحدة على كل فستان":"One word on each dress","الفيديو الأصلي 5 دقايق ونص، عملت منه نسخة 83 ثانية.":"The original runs five and a half minutes. I cut it down to 83 seconds.","اسم العربية وكل رقم عناوين معدن 3D":"The car name and every number are 3D metal titles","كل جزء بينور وقت ما بيتكلم عنه":"Each part lights up as he talks about it","بطارية 3D بتتركب خلية خلية، وسماعة بتتفكك":"A 3D battery comes together cell by cell, and a speaker comes apart","مراجعة عربية في حلبة ياس.":"A car review at Yas Marina Circuit.","RS5 مجسمة وراها في أول لقطة":"A 3D RS5 behind her in the first shot","موتور وشاسيه 3D والكاميرا بتلف حواليهم":"A 3D engine and chassis with the camera moving around them","عداد للعزم ومقارنة بالجيل اللي فات":"A torque gauge and a comparison with the last model","فيديو من معرض أودي.":"A video from an Audi showroom.","الكاميرا بتدخل جوه العربية على موتور V8 وتعليق هوائي 3D":"The camera dives into the car to a 3D V8 and air suspension","إضاءة على الموتور والكاليبر والشاشات وقت الكلام":"Light on the engine, calipers and screens as she talks about them","أرقام القوة لنسختين Q9 وSQ9":"Power figures for both the Q9 and the SQ9","فيديو عن عيوب عربية مستعملة، فالمتفرج يشوف العيب وهو بيسمعه.":"A video about the faults of a used car, so viewers see each fault as they hear it.","إضاءة على مكان كل عيب وباقي الصورة بيهدى":"Light on each fault while the rest of the frame dims","اسم القطعة وحالتها مع كل لقطة":"The part and its condition on every shot","شاسيه 3D، وانتقالات بتعدي من جوه العداد والشاشة":"A 3D chassis, and transitions that fly through the gauges and the screen","مراجعة عربية. رتبت اللقطات من جديد عشان كل لقطة تيجي مع كلامها.":"A car review. I reordered the shots so each one lands on its own words.","من الجنط الحقيقي لشاسيه 3D والعجل الوراني بيلف":"From the real wheel into a 3D chassis with the rear wheels steering","عداد للسعر لكل نسخة":"A price counter for each version","أرقام الأداء وقاعدة العجلات معدن 3D":"Performance and wheelbase figures in 3D metal","إضاءة على الجنط والشاشة وزراير الكرسي":"Light on the wheel, the screen and the seat buttons","برومو":"Teaser","مكسرات":"Nuts","فستان":"Dress","لينك":"Lynk","بودكاست":"Podcast","هولندا":"Expo","كنوز":"Book","سكتش":"Sketch","دواجن":"Poultry","عسل":"Honey","كواليس":"BTS","لقطة واحدة من جوه":"One shot, taken apart","اللقطة الأصلية":"The original shot","أول ثانية من فيديو أودي RS5 زي ما نزل على حساب صاحبته.":"The first second of an Audi RS5 video, as its creator posted it.","فصل المتكلمة عن المكان":"Cutting her out","هي على طبقة والعربية على طبقة، والمكان اللي كان وراها بيتملي.":"She sits on one layer and the car on another, and the space behind her gets filled in.","الاسم بين الاتنين":"The name goes between","RS5 مجسمة قدام العربية وورا شعرها، فتبان واقفة في المكان.":"A 3D RS5 in front of the car and behind her hair, so it stands in the room.","الكابشن":"Captions","كلمة بكلمة مع صوتها، والكلمة المهمة بالأحمر.":"Word by word with her voice, with the key word in red.","التلوين":"Color","تباين أعلى وألوان أدفى، والبشرة طبيعية.":"More contrast and warmer color, with natural skin.","الفيديو النهائي":"The final video","كل الطبقات رجعت فوق بعض، وشغال قدامك.":"Every layer back in place, playing in front of you.","المكان":"Location","الاسم":"Title","المتكلمة":"Presenter","قبل":"Before","بعد":"After","اسحب الخط والفيديو شغال":"Drag the line while it plays","فيديوهات عربيات منشورة لصناع محتوى، خدتها وعملت لها مونتاج من الأول. الشمال الفيديو الأصلي واليمين شغلي وفي نفس الثانية.":"Published car videos by creators that I re-edited from scratch. The original is on the left and my edit is on the right, at the same second.","الفيديو الأصلي على حساب":"Original video by","عدي التتر":"Skip credits","انزل والتتر يمشي":"Scroll to roll the credits","نزل السي في PDF":"Download CV (PDF)","مصطفى أكرم":"Mostafa Akram","فري لانس":"Freelance","من 2024 لحد دلوقتي":"2024 to now","مونتاج لـ":"Editing for","إعلانات عسل ومكسرات وتغطية معرض هولندا":"Honey and nuts ads, exhibition coverage","بودكاست وريلز وفيديوهات كتب":"Podcast reels, talking heads, book videos","سكتشات وكواليس وريلز الاستوديو":"Sketches, behind the scenes, studio reels","حكايات فساتين من الاسكتش للتسليم":"Dress stories from sketch to delivery","إعلانات عروض":"Offer ads","فيديوهات جيمنج":"Gaming videos","المهارات":"Skills","مونتاج ريلز وإعلانات":"Reels and ads","فيديوهات يوتيوب طويلة":"Long YouTube videos","موشن جرافيك":"Motion graphics","تلوين":"Color grading","ساوند ديزاين":"Sound design","البرامج":"Software","الدراسة":"Education","علوم الحاسب":"Computer Science","جامعة الفيوم، دفعة 2026":"Fayoum University, class of 2026","اللغات":"Languages","العربي":"Arabic","اللغة الأم":"Native","الإنجليزي":"English","مستوى شغل":"Professional working level","القاهرة":"Cairo","متقومش، لسه في مشهد بعد التتر":"Stay seated, there is a scene after the credits","عندك فيديو محتاج مونتاج؟":"Got a video that needs editing?","إيميل":"Email","ابعتلي على واتساب":"Message me on WhatsApp","فيديوهات العربيات مونتاج تاني لفيديوهات منشورة، والأصل ملك أصحابها وموجود على حساباتهم.":"The car videos are re-edits of published videos. The originals belong to their creators and are on their accounts.","اقفل":"Close","السابق":"Previous","التالي":"Next","العميل:":"Client:","مصطفى مونتير فيديو":"Mostafa, video editor"};
+
+let en=false;const src=new WeakMap();
+const tr=root=>{const w=document.createTreeWalker(root,4);let n;while(n=w.nextNode()){if(/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)||n.parentNode.closest('.cap'))continue;const o=src.get(n),cur=n.nodeValue;let base=o&&(cur===o.a||cur===o.e)?o.a:cur;const k=base.trim();if(!EN[k]){if(o)src.delete(n);continue}const e=base.replace(k,EN[k]);src.set(n,{a:base,e});const v=en?e:base;if(cur!==v)n.nodeValue=v}
+root.querySelectorAll?.('[data-t]').forEach(h=>h.dataset.t=en?EN['مونتير فيديو']:'مونتير فيديو')};
+const mo=new MutationObserver(ms=>{if(!en)return;for(const m of ms){if(m.type==='characterData'){if(EN[m.target.nodeValue.trim()])tr(m.target.parentNode)}else m.addedNodes.forEach(x=>tr(x.nodeType===1?x:m.target))}});
+const setL=v=>{const f=()=>{en=v;const h=document.documentElement;h.lang=en?'en':'ar';h.dir=en?'ltr':'rtl';tr(document.body);document.title=en?EN['مصطفى مونتير فيديو']:'مصطفى مونتير فيديو';$('lang').textContent=en?'ع':'EN';$('lang').lang=en?'ar':'en';$('lang').setAttribute('aria-label',en?'العربية':'English');dispatchEvent(new Event('resize'))};f();try{localStorage.setItem('lang',v?'en':'ar')}catch(e){}};
+mo.observe(document.body,{childList:true,characterData:true,subtree:true});
+$('lang').onclick=()=>{const v=!en;if(!calm&&document.startViewTransition)document.startViewTransition(()=>setL(v));else setL(v)};
+{let l=new URLSearchParams(location.search).get('lang');try{l=l||localStorage.getItem('lang')}catch(e){}if(l==='en')setL(true)}
+
+/* شريط الأقسام */
+const SG=[['.hero','red'],['#work','ads'],['#lay','car'],['#cars','st'],['#cv','mo'],['#contact','dr']];
+$('pg').innerHTML=SG.map(([q,c])=>`<i style="--c:var(--${c})"></i>`).join('')+'<u></u>';
+const pgm=()=>{const H=document.documentElement.scrollHeight,t=SG.map(([q])=>q==='.hero'?0:document.querySelector(q).getBoundingClientRect().top+scrollY);[...$('pg').querySelectorAll('i')].forEach((e,i)=>{e.style.width=((t[i+1]??H)-t[i])/H*100+'%';e.dataset.a=t[i]})};
+const pgs=()=>{const H=document.documentElement.scrollHeight,m=Math.max(1,H-innerHeight);$('pg').lastChild.style.insetInlineStart=`calc(${scrollY/m*100}% - ${scrollY/m*3}px)`;const is=[...$('pg').querySelectorAll('i')];let k=0;is.forEach((e,i)=>{if(scrollY+innerHeight*.4>=+e.dataset.a)k=i});is.forEach((e,i)=>e.classList.toggle('on',i===k))};
+new ResizeObserver(()=>{pgm();pgs()}).observe(document.body);addEventListener('scroll',pgs,{passive:true});
+
+/* الماوس */
+if(fine&&!calm){const c=$('cur'),lb=c.querySelector('span'),cutl=c.querySelector('em');document.documentElement.classList.add('fine');
+if(c.showPopover){c.setAttribute('popover','manual');c.showPopover()}else c.style.zIndex=99;
+let x=0,y=0,tg=null;const state=()=>{if(!tg||!tg.closest)return;const over=tg.closest('#dv');c.classList.toggle('show',!over);let m='arrow',l='';
+if(tg.closest('#tr')){m='blade';const b=$('tr').getBoundingClientRect(),t=Math.min(T,Math.max(0,(x-b.left)/b.width*T));l=`0:${String(Math.floor(t)).padStart(2,'0')}.${Math.floor(t%1*10)}`}
+else if(tg.closest('.cm'))m='trim';else if(tg.closest('.t')){m='play';l=en?'Play':'شغل'}else if(tg.closest('a,button,input'))m='link';
+c.dataset.m=m;if(l){c.dataset.l=1;if(lb.textContent!==l)lb.textContent=l}else c.removeAttribute('data-l')};
+addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;x=e.clientX;y=e.clientY;tg=e.target;c.style.transform=`translate(${x}px,${y}px)`;state()},{passive:true});
+addEventListener('scroll',()=>{if(c.classList.contains('show')){tg=document.elementFromPoint(x,y);state()}},{passive:true});
+document.documentElement.addEventListener('pointerleave',()=>c.classList.remove('show'));
+addEventListener('pointerdown',()=>cutl.animate([{opacity:1,transform:'scaleY(0)'},{opacity:1,transform:'scaleY(1)',offset:.4},{opacity:0,transform:'scaleY(1.4)'}],{duration:320,easing:'ease-out'}));
+new MutationObserver(()=>{if(D.open&&c.hidePopover){c.hidePopover();c.showPopover()}setTimeout(()=>{tg=document.elementFromPoint(x,y);state()},500)}).observe(D,{attributeFilter:['open']})}
+
+route();
+
+/* مشاهد السكرول */
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),se=(p,a,b)=>{const t=cl((p-a)/(b-a));return t*t*(3-2*t)};
+const CR=[['big','','مصطفى أكرم','مونتير فيديو','nuts'],
+['','الشغل','فري لانس','من 2024 لحد دلوقتي','nuts'],
+['gap','مونتاج لـ','Routiva','إعلانات عسل ومكسرات وتغطية معرض هولندا','honey'],
+['','','مجموعة إيمان المصري','بودكاست وريلز وفيديوهات كتب','podcast'],
+['','','TO BE Cairo Studio','سكتشات وكواليس وريلز الاستوديو','gta'],
+['','','Sohila Fashion Design','حكايات فساتين من الاسكتش للتسليم','kholoud'],
+['','','أتيليه العروسة','إعلانات عروض','sale20'],
+['','','Ali Lateef','فيديوهات جيمنج',''],['','','Black000Star','فيديوهات جيمنج',''],['','','Reem Fayad','فيديوهات جيمنج',''],
+['gap','المهارات','مونتاج ريلز وإعلانات','','chicken'],['','','فيديوهات يوتيوب طويلة','','bts'],['','','موشن جرافيك','','holland'],['','','تلوين','','bride'],['','','ساوند ديزاين','','gta'],
+['gap','البرامج','Premiere Pro','','lynk_ba'],['','','After Effects','','lynk_ba'],['','','DaVinci Resolve','','rs5_ba'],['','','CapCut','','rs5_ba'],
+['gap','الدراسة','علوم الحاسب','جامعة الفيوم، دفعة 2026','poultry'],
+['gap','اللغات','العربي','اللغة الأم','podcast'],['','','الإنجليزي','مستوى شغل','podcast'],
+['gap','المكان','القاهرة','','bts'],
+['end','','متقومش، لسه في مشهد بعد التتر','','bts']];
+$('crs').innerHTML=CR.map(([c,a,b,d])=>c==='big'?`<div class="cr big"><dt style="text-align:center">${d}</dt><dd><b>${b}</b></dd></div>`:c==='end'?`<div class="cr end">${b}</div>`:`<div class="cr ${c}"><dt>${a}</dt><dd>${b}${d?`<small>${d}</small>`:''}</dd></div>`).join('');
+if(!calm){
+const im={};[...new Set(CR.map(c=>c[4]).filter(Boolean))].forEach(k=>{const e=new Image();e.src=`media/${k}.jpg`;e.alt='';if(k.endsWith('_ba')){e.style.width='200%';e.style.maxWidth='none';e.style.insetInline='auto';e.style.left='-100%';e.style.objectFit='fill'}$('st').append(e);im[k]=e});
+let zi=1,ck='';const rows=[...$('crs').children],L=$('lay'),CVS=$('cv'),li=[...$('lp').children],F=$('l5'),sc=$('sc');let mid=[],H=0,rh=0,sh=0,lt=-1,ct=-1,step=-1;
+const mz=()=>{H=innerHeight;rows.forEach(r=>{r.style.transform=''});const b=$('roll').getBoundingClientRect().top;mid=rows.map((r,i)=>{const q=r.getBoundingClientRect(),pt=parseFloat(getComputedStyle(r).paddingTop);return q.top-b+pt+(q.height-pt)/2});rh=$('roll').offsetHeight;sh=sc.offsetHeight;sc.style.setProperty('--h',sh+'px');lt=ct=-1};
+const T3=(id,z,o,x='')=>{const e=$(id).style;e.transform=`translateZ(${z}px) ${x}`;e.opacity=o};
+const pr=e=>{const b=e.getBoundingClientRect();return{p:cl(-b.top/(b.height-H)),v:b.top<H&&b.bottom>0,t:b.top}};
+let a=0,c=0;
+const lay=p=>{const u=sh/700,ex=se(p,.12,.24)*(1-se(p,.76,.88)),dep=230*u;
+sc.style.transform=`rotateX(${ex*10}deg) rotateY(${ex*(-34+Math.sin(p*9)*5)*(document.documentElement.dir==='ltr'?-1:1)}deg) scale(${1-ex*.16})`;sc.style.setProperty('--e',ex.toFixed(3));
+T3('l0',.1,1-se(p,.13,.19));const g=se(p,.6,.7),f=g>=1?'none':`saturate(${.62+g*.38}) contrast(${.8+g*.2}) brightness(${1.1-g*.1})`;
+$('l1').style.filter=f;$('l3').style.filter=f;
+T3('l1',-dep*ex,1);const q=se(p,.29,.4);T3('l2',-dep*.38*ex,q,`translateY(${(1-q)*-46}%)`);T3('l3',dep*.3*ex,se(p,.1,.13));
+const k=se(p,.45,.54);T3('l4',dep*ex*(.95+(1-k)*1.2),k);
+const v=se(p,.88,.91);T3('l5',.2,v);if(v>.02){if(F.paused)F.play().catch(()=>{})}else if(!F.paused||F.currentTime>0){F.pause();F.currentTime=0}
+const n=p<.12?0:p<.28?1:p<.44?2:p<.58?3:p<.76?4:5;if(n!==step){step=n;li.forEach((e,i)=>e.classList.toggle('on',i===n))}};
+const roll=(p,o)=>{$('cvp').style.setProperty('--o',o.toFixed(3));const y=H*.5-mid[0]-p*(mid[mid.length-1]-mid[0]);$('roll').style.transform=`translateY(${y}px)`;let bi=0,bd=9;
+rows.forEach((r,i)=>{const d=(mid[i]+y-H/2)/(H*.42),n=Math.abs(d);if(n<bd){bd=n;bi=i}if(n>1.3){r.style.visibility='hidden';return}r.style.visibility='';r.style.transform=`perspective(900px) rotateX(${d*-58}deg) scale(${1.04-n*.2})`;r.style.opacity=cl(1.12-n*1.05)});
+const k=CR[bi][4];if(k!==ck){ck=k;$('st').style.opacity=k?'':0;if(!k)return;Object.values(im).forEach(e=>{if(e.classList.contains('on')){e.style.zIndex=zi}});const e=im[k];e.classList.remove('on');e.style.zIndex=++zi;void e.offsetWidth;e.classList.add('on');setTimeout(()=>{if(ck===k)Object.values(im).forEach(x=>{if(x!==e)x.classList.remove('on')})},750)}};
+const fr=()=>{const A=pr(L),Bq=pr(CVS);a+=(A.p-a)*.13;c+=(Bq.p-c)*.13;if(Math.abs(A.p-a)<.0004)a=A.p;if(Math.abs(Bq.p-c)<.0002)c=Bq.p;
+if(A.v&&a!==lt){lt=a;lay(a)}else if(!A.v&&!F.paused)F.pause();
+const o=cl(1-Bq.t/(H*.6));if(Bq.v&&(c+o*9)!==ct){ct=c+o*9;roll(c,o)}requestAnimationFrame(fr)};
+mz();document.fonts.ready.then(mz);let rz;addEventListener('resize',()=>{lt=ct=-1;clearTimeout(rz);rz=setTimeout(mz,120)});fr()}
+else{const sc=$('sc');$('l0').style.display='none';$('l5').style.display='none';sc.style.setProperty('--e',1);sc.style.setProperty('--h',sc.offsetHeight+'px');sc.style.transform='rotateX(10deg) rotateY(-34deg) scale(.84)';[['l1',-230],['l2',-88],['l3',70],['l4',210]].forEach(([i,z])=>$(i).style.transform=`translateZ(${z}px)`);[...$('lp').children].forEach(e=>e.classList.add('on'))}
 }
 </script>
 </body>
