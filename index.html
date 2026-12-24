@@ -370,7 +370,7 @@ const route=()=>{const k=location.hash.slice(1);if(W.some(x=>x.k===k))open(k);el
 const step=s=>{location.hash=W[(di+s+W.length)%W.length].k};
 $('dx').onclick=()=>D.close();$('dj').onclick=()=>step(1);$('dk').onclick=()=>step(-1);
 D.addEventListener('click',e=>{if(e.target===D)D.close()});
-D.addEventListener('close',()=>{V.pause();V.removeAttribute('src');V.load();if(byK[location.hash.slice(1)])history.replaceState(null,'','#work')});
+D.addEventListener('close',()=>{if(!calm&&R.muted)R.play().catch(()=>{});V.pause();V.removeAttribute('src');V.load();if(byK[location.hash.slice(1)])history.replaceState(null,'','#work')});
 addEventListener('hashchange',route);
 
 /* قبل وبعد */
