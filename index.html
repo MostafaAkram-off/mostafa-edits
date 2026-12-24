@@ -27,6 +27,7 @@ bdi{direction:ltr;unicode-bidi:isolate}
 .js .rv{clip-path:inset(-10% 0 110% 0);transform:translateY(60%)}.js .rv.in{clip-path:inset(-10% -5% -10% -5%);transform:none;transition:clip-path .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
 ::view-transition-group(shot){animation-duration:.42s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(min-width:641px){.hero>div:first-child{container-type:inline-size}html .hero h1{font-size:min(21.6cqi,156px)}html[dir=ltr] .hero h1{font-size:min(19.4cqi,132px)}}
 </style>
 </head>
 <body>
@@ -44,7 +45,7 @@ nav a:hover{color:var(--red)}nav .b{min-height:42px;padding:0 16px}nav .b:hover{
 
 <style>
 .hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 clamp(20px,5vw,80px);align-items:center;padding-block:clamp(18px,2.6vw,34px)}
-.hero h1{font-size:clamp(64px,11.6vw,164px);line-height:1.08;font-weight:900}
+.hero h1{font-size:clamp(56px,9.6vw,150px);line-height:1.08;font-weight:900}
 .hero h1{position:relative;isolation:isolate;z-index:1;white-space:nowrap}[dir=ltr] .hero h1{font-size:clamp(56px,8.9vw,128px)}
 .js .hero h1 span{display:block;animation:cut 1.15s .15s cubic-bezier(.65,0,.2,1) both}
 .js .hero h1::before{content:attr(data-t);position:absolute;inset:0;color:#343437;z-index:-1}
